@@ -15,8 +15,8 @@ import DJProfileSetup from '@/pages/DJProfileSetup';
 import DJDashboard from '@/pages/DJDashboard';
 import EventDetail from '@/pages/EventDetail';
 import DJDetail from '@/pages/DJDetail';
-import CyberSocial from '@/pages/CyberSocial';
-import CyberEventDetail from '@/pages/CyberEventDetail';
+import SocialNetworking from '@/pages/SocialNetworking';
+import DJRegister from '@/pages/DJRegister';
 import '@/App.css';
 
 function App() {
@@ -37,8 +37,8 @@ function App() {
             <Route path="/dj-dashboard" element={<DJDashboard />} />
             <Route path="/event/:id" element={<EventDetail />} />
             <Route path="/dj/:id" element={<DJDetail />} />
-            <Route path="/cyber-social" element={<CyberSocial />} />
-            <Route path="/cyber-social/event/:id" element={<CyberEventDetail />} />
+            <Route path="/social" element={<SocialNetworking />} />
+            <Route path="/dj-register" element={<DJRegister />} />
           </Routes>
         </main>
         <BottomNav />

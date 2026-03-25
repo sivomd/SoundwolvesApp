@@ -6,53 +6,33 @@
 
 **The Intersection of Nightlife and Networking**
 
-SOUNDWOLVES is a premium event discovery platform that bridges two worlds: exclusive nightlife experiences for the Indian diaspora in North America, and high-end cybersecurity networking events for tech professionals. Discover legendary DJs, book VIP experiences, and connect with industry leaders at curated social gatherings.
+SOUNDWOLVES is a DJ social network and event discovery platform. DJs can register, build their profiles, and connect with venues, promoters, and fans across North America. Discover upcoming events, follow your favorite DJs, and unlock VIP experiences.
 
 ![SOUNDWOLVES Hero](https://customer-assets.emergentagent.com/job_dj-wolves-app/artifacts/tjj77kbh_SoundWolves.png)
 
 ---
 
-## ✨ What's New
+## ✨ Features
 
-### 🎉 Conference Promotion Popup
-- **"Made in India: Next-Gen Threat Intelligence"** conference featured in homepage modal
-- Smart popup with "Don't show this again" checkbox
-- localStorage persistence for user preference
+### 🎧 For DJs
+- **DJ Registration** - Create your professional profile in 3 easy steps
+- **Profile Showcase** - Display your genres, cities, bio, social links, and pricing
+- **Get Discovered** - Be visible to event organizers and fans
+- **Instant Go-Live** - Profiles go live immediately after registration
 
-### 🔄 Updated Homepage
-- New headline: **"The Intersection of Nightlife and Networking"**
-- Reflects the platform's dual focus on entertainment and professional events
-
----
-
-## 🎯 Features
-
-### 🎵 Nightlife Section
+### 🎵 For Event Goers
 | Feature | Description |
 |---------|-------------|
-| **Event Discovery** | Browse exclusive nightlife events across North America |
-| **City Filters** | Filter by New York, New Jersey, Philadelphia, Newark, Jersey City, Brooklyn |
-| **DJ Profiles** | Detailed profiles with ratings, music samples, and booking info |
-| **Trending Events** | Hot events with countdown timers and friend activity |
+| **Event Discovery** | Browse upcoming nightlife events in NY/NJ |
+| **City Filters** | Filter by New York, New Jersey, Brooklyn, Newark, Jersey City, Philadelphia |
+| **Follow DJs** | Stay updated with your favorite DJs |
 | **VIP Memberships** | Wolves Pass, Gold, and Black tier memberships |
-| **Social Features** | Follow DJs, see friends attending, share events |
-
-### 🔐 Cybersecurity Social Section (`/cyber-social`)
-| Feature | Description |
-|---------|-------------|
-| **Premium Events** | Executive dinners, CISO firesides, rooftop networking sessions |
-| **2026 Schedule** | Full event calendar with pre-order/registration |
-| **Partner Venues** | Curated NJ venues - The Ainsworth, Battello, Maritime Parc |
-| **International Conferences** | "Made in India" cybersecurity conference in Goa |
-| **Exclusive Access** | Invite-only events for security professionals |
 
 ### 🌟 Platform Features
 - 🎨 **Premium Dark Theme** - Glassmorphism effects and golden accents
 - 📱 **Mobile-First Design** - Fully responsive across all devices
 - 🔔 **Toast Notifications** - Real-time feedback for all actions
-- 💬 **Live Chat** - Support widget (prototype)
 - 🎫 **Multi-Tier Ticketing** - General, VIP, and Platinum options
-- 🎵 **Music Previews** - Listen to DJ tracks before booking
 
 ---
 
@@ -64,11 +44,7 @@ SOUNDWOLVES is a premium event discovery platform that bridges two worlds: exclu
 - **Tailwind CSS** - Utility-first CSS framework
 - **Shadcn/UI** - High-quality component library
 - **Lucide React** - Beautiful icon library
-- **Sonner** - Toast notifications
-
-### Development Tools
-- **Craco** - Create React App Configuration Override
-- **ESLint** - JavaScript linting
+- **localStorage** - Data persistence for DJ profiles
 
 ---
 
@@ -102,29 +78,18 @@ The application will be available at **http://localhost:3000**
 ```
 soundwolves/
 ├── frontend/
-│   ├── public/                    # Static files
 │   ├── src/
 │   │   ├── components/            # React components
-│   │   │   ├── ui/               # Shadcn UI base components
-│   │   │   ├── cyber/            # Cybersecurity section components
-│   │   │   ├── ConferencePopup.jsx
-│   │   │   ├── FeaturedConferenceBanner.jsx
-│   │   │   ├── TrendingSection.jsx
-│   │   │   ├── TrendingMusicReleases.jsx
-│   │   │   ├── EventCountdown.jsx
-│   │   │   ├── FriendsAttending.jsx
-│   │   │   ├── LiveChat.jsx
-│   │   │   └── ...
-│   │   ├── data/                  # Centralized mock data
-│   │   │   ├── mockData.js       # Nightlife events, DJs, cities
-│   │   │   └── cyberEventsData.js # Cyber events, venues
-│   │   ├── pages/                 # Route pages
+│   │   │   └── ui/               # Shadcn UI base components
+│   │   ├── data/
+│   │   │   ├── mockData.js       # Events data (DJs from localStorage)
+│   │   │   └── socialData.js     # Partner venues
+│   │   ├── pages/
 │   │   │   ├── Home.jsx          # Landing page
 │   │   │   ├── Events.jsx        # Events listing
 │   │   │   ├── DJs.jsx           # DJ directory
-│   │   │   ├── CyberSocial.jsx   # Cyber networking hub
-│   │   │   ├── CyberEventDetail.jsx
-│   │   │   ├── Membership.jsx
+│   │   │   ├── DJRegister.jsx    # DJ registration form
+│   │   │   ├── SocialNetworking.jsx # DJ social hub
 │   │   │   └── ...
 │   │   ├── App.js                # Router configuration
 │   │   └── index.css             # Design system tokens
@@ -135,48 +100,43 @@ soundwolves/
 
 ---
 
-## 🎨 Design System
-
-### Color Palette
-```css
-/* Primary - Gold */
---primary: 43 96% 56%;           /* VIP Gold accent */
-
-/* Gradients */
-.text-gradient-gold              /* Nightlife branding */
-.text-gradient-wolf              /* Networking branding */
-
-/* Cyber Section */
-Cyan/Teal accents               /* Professional networking */
-Orange/Amber                    /* Conference highlights */
-```
-
-### Typography
-- **Display Font**: Space Grotesk (Headings)
-- **Body Font**: Inter (Body text)
-
-### Components
-- Glass-morphism cards with backdrop blur
-- Custom gradients for VIP elements
-- Hover lift animations
-- Glow effects for premium features
-
----
-
 ## 📱 Key Pages
 
 | Route | Description |
 |-------|-------------|
-| `/` | Homepage with hero, trending events, featured conference |
-| `/events` | Browse all nightlife events with filters |
-| `/djs` | DJ directory with search and categories |
-| `/dj/:id` | Individual DJ profile with booking |
-| `/event/:id` | Event details with ticketing |
-| `/cyber-social` | Cybersecurity networking events hub |
-| `/cyber-social/event/:id` | Cyber event details |
+| `/` | Homepage with hero and trending events |
+| `/events` | Browse all upcoming events with filters |
+| `/djs` | DJ directory (shows registered DJs) |
+| `/dj-register` | 3-step DJ registration form |
+| `/social` | DJ social networking hub |
 | `/membership` | Membership tiers and pricing |
-| `/profile` | User profile and booking history |
-| `/tickets` | Manage purchased tickets |
+
+---
+
+## 🎧 DJ Registration
+
+DJs can register through a simple 3-step process:
+
+**Step 1: Basic Info**
+- DJ Name / Stage Name
+- Email Address
+- Phone Number
+- Tagline
+- Profile Image URL
+
+**Step 2: Professional Details**
+- Music Genres (Bollywood, Punjabi, EDM, Hip Hop, House, etc.)
+- Cities (New York, New Jersey, Brooklyn, etc.)
+- Years of Experience
+- Bio
+
+**Step 3: Social & Pricing**
+- Instagram Handle
+- Website
+- SoundCloud
+- Pricing Range
+
+Profiles go live immediately after registration!
 
 ---
 
@@ -184,9 +144,10 @@ Orange/Amber                    /* Conference highlights */
 
 | Tier | Price | Benefits |
 |------|-------|----------|
-| **Wolves Pass** | $29/mo | Early access (24h), 10% discount, member events |
-| **Gold** | $79/mo | Early access (48h), 20% discount, backstage access |
-| **Black** | $199/mo | Unlimited access, 30% discount, VIP tables, concierge |
+| **Free** | $0 | Browse events, follow DJs, basic reminders |
+| **Silver** | $9.99/mo | Early access, 10% discount |
+| **Gold** | $19.99/mo | VIP early access (48hrs), 20% discount, backstage access |
+| **Platinum** | $49.99/mo | VIP upgrades, concierge, exclusive events |
 
 ---
 
@@ -207,15 +168,14 @@ yarn build
 
 ## 📊 Current Status
 
-This is a **high-fidelity frontend prototype**. All data is mocked for demonstration purposes.
+This is a **frontend application** with localStorage for data persistence.
 
 ### ✅ Implemented
-- Complete nightlife event discovery flow
-- Full cybersecurity social section
-- DJ profiles with ratings and samples
-- Membership tier pages
-- Conference promotion popup
-- City-based filtering
+- DJ registration form (3 steps)
+- DJ profiles stored in localStorage
+- Social networking page for DJs
+- 5 upcoming events in NY/NJ (2025)
+- Premium partner venues
 - Responsive design
 
 ### 🔮 Roadmap
@@ -224,38 +184,18 @@ This is a **high-fidelity frontend prototype**. All data is mocked for demonstra
 - [ ] Payment integration (Stripe)
 - [ ] Real ticketing system
 - [ ] Email notifications
-- [ ] Mobile apps
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 Acknowledgments
-
-- **Design Inspiration**: POSH.vip, BookMyShow
-- **Component Library**: Shadcn/UI
-- **Icons**: Lucide React
-- **Community**: Indian diaspora nightlife & tech communities
+This project is licensed under the MIT License.
 
 ---
 
 <div align="center">
 
-**Built with ❤️ for the Indian diaspora nightlife and tech community**
+**Built with ❤️ for the DJ community**
 
 [Report Bug](https://github.com/yourusername/soundwolves/issues) • [Request Feature](https://github.com/yourusername/soundwolves/issues)
 

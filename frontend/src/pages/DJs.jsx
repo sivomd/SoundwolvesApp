@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Star, Users, Calendar, MapPin, Music, Heart, Share2, Instagram, TrendingUp, Crown, Headphones } from 'lucide-react';
+import { useNavigate, Link } from 'react-router-dom';
+import { Star, Users, Calendar, MapPin, Music, Heart, Share2, Instagram, TrendingUp, Crown, Headphones, UserPlus } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
-import { djs as mockDJs } from '@/data/mockData';
+import { getRegisteredDJs } from '@/data/mockData';
 
 export const DJs = () => {
   const navigate = useNavigate();
@@ -21,10 +21,9 @@ export const DJs = () => {
     const storedFollowed = JSON.parse(localStorage.getItem('soundwolves_followed_djs') || '[]');
     setFollowedDJs(storedFollowed);
     
-    // Load custom DJs from localStorage
-    const storedDJs = JSON.parse(localStorage.getItem('soundwolves_djs') || '[]');
-    const completeDJs = storedDJs.filter(dj => dj.bio && dj.specialty);
-    setAllDJs([...mockDJs, ...completeDJs]);
+    // Load registered DJs from localStorage
+    const registeredDJs = getRegisteredDJs();
+    setAllDJs(registeredDJs);
   }, []);
 
   const toggleFollow = (djId, djName) => {
@@ -102,18 +101,25 @@ export const DJs = () => {
         {filteredDJs.length === 0 ? (
           <div className="text-center py-20">
             <Headphones className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-            <p className="text-xl text-muted-foreground mb-4">
-              {activeTab === 'following' ? 'No DJs followed yet' : 'No DJs found'}
-            </p>
-            <p className="text-sm text-muted-foreground mb-6">
+            <h3 className="text-2xl font-display font-bold mb-2">
+              {activeTab === 'following' ? 'No DJs followed yet' : 'No DJs registered yet'}
+            </h3>
+            <p className="text-muted-foreground mb-6 max-w-md mx-auto">
               {activeTab === 'following' 
                 ? 'Start following your favorite DJs to see them here' 
-                : 'Try adjusting your search'}
+                : 'Be the first DJ to join the SOUNDWOLVES community!'}
             </p>
-            {activeTab === 'following' && (
+            {activeTab === 'following' ? (
               <Button variant="outline" onClick={() => setActiveTab('all')}>
                 Browse All DJs
               </Button>
+            ) : (
+              <Link to="/dj-register">
+                <Button variant="premium" size="lg">
+                  <UserPlus className="w-5 h-5 mr-2" />
+                  Register as DJ
+                </Button>
+              </Link>
             )}
           </div>
         ) : (
@@ -270,13 +276,12 @@ export const DJs = () => {
             <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
               Join SOUNDWOLVES and connect with thousands of event organizers looking for talented DJs
             </p>
-            <Button 
-              variant="premium" 
-              size="lg"
-              onClick={() => navigate('/login')}
-            >
-              Join as DJ/Promoter
-            </Button>
+            <Link to="/dj-register">
+              <Button variant="premium" size="lg">
+                <UserPlus className="w-5 h-5 mr-2" />
+                Register as DJ
+              </Button>
+            </Link>
           </CardContent>
         </Card>
       </div>

@@ -11,8 +11,6 @@ import { RecommendedEvents } from '@/components/RecommendedEvents';
 import { TrendingMusicReleases } from '@/components/TrendingMusicReleases';
 import { EventCountdown } from '@/components/EventCountdown';
 import { FriendsAttending } from '@/components/FriendsAttending';
-import { FeaturedConferenceBanner } from '@/components/FeaturedConferenceBanner';
-import { ConferencePopup } from '@/components/ConferencePopup';
 
 export const Home = () => {
   const [selectedCity, setSelectedCity] = useState('All');
@@ -27,9 +25,6 @@ export const Home = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Conference Popup Modal */}
-      <ConferencePopup />
-
       {/* Hero Section */}
       <section className="relative h-[70vh] min-h-[600px] flex items-center justify-center overflow-hidden">
         {/* Background Video/Image with Overlay */}
@@ -139,9 +134,6 @@ export const Home = () => {
 
       {/* Trending Section */}
       <TrendingSection limit={3} />
-
-      {/* Featured Cybersecurity Conference */}
-      <FeaturedConferenceBanner />
 
       {/* Recommended For You */}
       <RecommendedEvents limit={4} />

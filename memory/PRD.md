@@ -1,33 +1,43 @@
 # SOUNDWOLVES - Product Requirements Document
 
 ## Original Problem Statement
-Create a premium, mobile-first web application called "SOUNDWOLVES" - a DJ booking and event management platform. Initially focused on nightlife events for the Indian diaspora in North America, with an expanded scope to include professional cybersecurity networking events.
+Create a premium, mobile-first web application called "SOUNDWOLVES" - a DJ social network and event discovery platform. DJs can register, build their profiles, and get booked for events. Event-goers can discover upcoming nightlife events and connect with DJs.
 
 ## Target Audience
-- **Nightlife Enthusiasts**: Young professionals seeking premium nightlife experiences, DJ events, and VIP access
-- **Cybersecurity Professionals**: CISOs, security engineers, and tech executives looking for high-end networking events in New Jersey
+- **DJs**: Professional and emerging DJs looking to build their brand and get booked
+- **Event-goers**: Young professionals seeking nightlife experiences in NY/NJ area
+- **Event Organizers**: Looking to discover and book talented DJs
 
 ## Core Requirements
 
-### Dual-Focus Platform
-1. **Nightlife Section**
-   - DJ booking and profiles
-   - Event discovery by city
-   - Ticketing (mocked)
-   - Social features (following, friend activity)
-   - VIP memberships
+### DJ Social Network
+1. **DJ Registration**
+   - 3-step registration form
+   - Profile goes live immediately
+   - Fields: Name, email, phone, tagline, genres, cities, bio, social links, pricing
 
-2. **Cybersecurity Social Section** (`/cyber-social`)
-   - Premium professional networking events
-   - Executive dinners, CISO firesides, rooftop sessions
+2. **DJ Directory**
+   - Browse all registered DJs
+   - Search by name, genre, city
+   - Filter by verified, following
+   - Follow/unfollow functionality
+
+3. **Social Networking Page**
+   - Hub for DJ community
+   - Why join benefits
    - Partner venue showcases
-   - 2026 event pre-order/registration flow
+
+### Event Discovery
+- Browse upcoming events in NY/NJ
+- Filter by city, category, price
+- Event details with ticketing info
+- Trending events section
 
 ### Design System
 - Dark, premium aesthetic
-- Gold/amber gradients for nightlife
-- Cyan/professional tones for cyber section
+- Gold/amber gradients for branding
 - Mobile-first responsive design
+- Glassmorphism effects
 
 ---
 
@@ -35,32 +45,38 @@ Create a premium, mobile-first web application called "SOUNDWOLVES" - a DJ booki
 
 ### ✅ Completed (January 2026)
 
-**Homepage Updates**
-- [x] Updated main headline to "The Intersection of Nightlife and Networking"
-- [x] Implemented conference promotion popup with "Don't show again" checkbox
-- [x] Conference popup uses localStorage/sessionStorage for persistence
+**DJ Registration System**
+- [x] 3-step registration form (`/dj-register`)
+- [x] Basic info: name, email, phone, tagline, image URL
+- [x] Professional details: genres, cities, experience, bio
+- [x] Social & pricing: Instagram, website, SoundCloud, price range
+- [x] Profiles stored in localStorage
+- [x] Immediate go-live after registration
 
-**Cybersecurity Social Section**
-- [x] Full `/cyber-social` page with premium UI
-- [x] "Made in India: Next-Gen Threat Intelligence" conference integration
-- [x] 2026 event schedule with pre-order flow
-- [x] Partner venue showcases
-- [x] Conference promotional banners
+**Social Networking Section**
+- [x] New `/social` page replacing old cyber social
+- [x] "Connect. Create. Collaborate." branding
+- [x] DJ registration CTA
+- [x] Partner venues showcase
+- [x] Statistics display (registered DJs count)
 
-**Core Features**
-- [x] City-based event filtering
-- [x] DJ profiles with ratings and music samples
-- [x] Trending events and music sections
-- [x] Event countdown timers
-- [x] Friends attending feature
-- [x] User profile pages with booking history
-- [x] Live chat component (mocked)
-- [x] Tiered membership pages (prototyped)
+**Updated DJs Page**
+- [x] Shows registered DJs from localStorage
+- [x] "No DJs registered yet" empty state
+- [x] "Register as DJ" button
+- [x] Search and filter functionality
 
-**Data Architecture**
-- [x] Centralized mock data in `/frontend/src/data/`
-- [x] `mockData.js` - Nightlife events, DJs, cities
-- [x] `cyberEventsData.js` - Cyber events, venues, conferences
+**Events Update**
+- [x] Removed old dated events
+- [x] 5 new future events (Jun-Oct 2025)
+- [x] Events in NY/NJ area
+- [x] Artist shows as "TBA" (ready for DJ assignment)
+
+**Removed Features**
+- [x] Conference popup removed
+- [x] Cyber Social section removed
+- [x] Mock DJ data removed
+- [x] Old cyber events data removed
 
 ---
 
@@ -72,20 +88,22 @@ Create a premium, mobile-first web application called "SOUNDWOLVES" - a DJ booki
 - [ ] Deploy frontend to hosting provider (Vercel/Netlify)
 
 ### P1 (High Priority)
-- [ ] Real payment integration (Stripe) for memberships and tickets
 - [ ] Backend API development (FastAPI)
+- [ ] Database integration (MongoDB)
 - [ ] User authentication system
+- [ ] Real DJ profile storage
 
 ### P2 (Medium Priority)
-- [ ] Third-party ticketing API integration
-- [ ] Real-time notification system
-- [ ] Backend for tiered memberships
-- [ ] QR code generation for tickets
+- [ ] Payment integration (Stripe) for memberships
+- [ ] Event booking system
+- [ ] DJ booking requests
+- [ ] Email notifications
 
 ### P3 (Low Priority)
-- [ ] Improve live chat button animation
-- [ ] Add more cities to the platform
-- [ ] Event promoter profiles
+- [ ] Music sample uploads
+- [ ] Video portfolio
+- [ ] Real-time chat
+- [ ] Mobile apps
 
 ---
 
@@ -96,11 +114,14 @@ Create a premium, mobile-first web application called "SOUNDWOLVES" - a DJ booki
 ├── frontend/
 │   ├── src/
 │   │   ├── components/     # Reusable UI components
-│   │   │   ├── ui/         # shadcn/ui base components
-│   │   │   ├── cyber/      # Cyber section specific components
-│   │   │   └── *.jsx       # Feature components
-│   │   ├── data/           # Centralized mock data
+│   │   │   └── ui/         # shadcn/ui base components
+│   │   ├── data/           # Data files
+│   │   │   ├── mockData.js # Events, helpers
+│   │   │   └── socialData.js # Partner venues
 │   │   ├── pages/          # Route pages
+│   │   │   ├── DJRegister.jsx
+│   │   │   ├── SocialNetworking.jsx
+│   │   │   └── ...
 │   │   ├── App.js          # Router configuration
 │   │   └── index.css       # Design system tokens
 │   └── package.json
@@ -111,7 +132,7 @@ Create a premium, mobile-first web application called "SOUNDWOLVES" - a DJ booki
 - **Styling**: Tailwind CSS with custom design tokens
 - **UI Library**: shadcn/ui components
 - **State**: React hooks (useState, useEffect)
-- **Storage**: localStorage/sessionStorage for persistence
+- **Storage**: localStorage for DJ profiles
 
 ---
 
@@ -119,17 +140,45 @@ Create a premium, mobile-first web application called "SOUNDWOLVES" - a DJ booki
 
 | File | Purpose |
 |------|---------|
-| `/frontend/src/pages/Home.jsx` | Homepage with popup and updated headline |
-| `/frontend/src/components/ConferencePopup.jsx` | Conference promotion modal |
-| `/frontend/src/data/cyberEventsData.js` | All cyber event data |
-| `/frontend/src/data/mockData.js` | Nightlife event/DJ data |
-| `/frontend/src/pages/CyberSocial.jsx` | Cyber social main page |
-| `/frontend/src/index.css` | Design system variables |
+| `/frontend/src/pages/DJRegister.jsx` | 3-step DJ registration form |
+| `/frontend/src/pages/SocialNetworking.jsx` | DJ social network hub |
+| `/frontend/src/pages/DJs.jsx` | DJ directory (shows registered DJs) |
+| `/frontend/src/data/mockData.js` | Events data, helper functions |
+| `/frontend/src/data/socialData.js` | Partner venues data |
+
+---
+
+## Data Storage
+
+### DJ Profiles (localStorage)
+Key: `soundwolves_registered_djs`
+```json
+[
+  {
+    "id": "dj_timestamp_randomstring",
+    "name": "DJ Name",
+    "email": "email@example.com",
+    "tagline": "Mixing Culture & Bass",
+    "genres": ["Bollywood", "EDM"],
+    "cities": ["New York", "Brooklyn"],
+    "bio": "Professional DJ...",
+    "socialMedia": {
+      "instagram": "@handle",
+      "website": "https://...",
+      "soundcloud": "https://..."
+    },
+    "priceRange": "$500 - $1000",
+    "image": "https://...",
+    "registeredAt": "2025-01-01T00:00:00.000Z"
+  }
+]
+```
 
 ---
 
 ## Notes
 
-- **All data is MOCKED** - No backend connected
+- **All DJ data is stored in localStorage** - Ready for backend integration
 - **Login is simulated** - Any credentials work
 - **Payments are prototyped** - No real transactions
+- **Events have TBA artists** - Ready for DJ assignment when backend is built

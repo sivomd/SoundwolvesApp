@@ -23,7 +23,7 @@ export const Tickets = () => {
       eventName: 'Summer Kickoff Party',
       artist: 'TBA',
       venue: 'Sony Hall, New York',
-      date: 'Jun 14, 2025',
+      date: 'Jun 14, 2026',
       time: '9:00 PM',
       image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800',
       ticketTiers: [
@@ -52,7 +52,7 @@ export const Tickets = () => {
       eventName: 'Bollywood Nights NYC',
       artist: 'TBA',
       venue: 'Brooklyn Bowl, Brooklyn',
-      date: 'Jul 19, 2025',
+      date: 'Jul 19, 2026',
       time: '10:00 PM',
       image: 'https://images.unsplash.com/photo-1744313930610-1649242d1fcd?w=800',
       ticketTiers: [
@@ -72,10 +72,10 @@ export const Tickets = () => {
     },
     {
       id: 3,
-      eventName: 'Diwali Spectacular 2025',
+      eventName: 'Diwali Spectacular 2026',
       artist: 'TBA',
       venue: 'Sony Hall, New York',
-      date: 'Oct 25, 2025',
+      date: 'Oct 25, 2026',
       time: '9:00 PM',
       image: 'https://images.unsplash.com/photo-1454321717968-d243ade71663?w=800',
       ticketTiers: [

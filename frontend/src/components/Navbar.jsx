@@ -46,7 +46,7 @@ export const Navbar = () => {
           <div className="hidden md:flex items-center space-x-1">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = location.pathname === item.path || (item.path === '/cyber-social' && location.pathname.startsWith('/cyber-social'));
+              const isActive = location.pathname === item.path || (item.path === '/social' && location.pathname.startsWith('/social'));
               return (
                 <Link key={item.path} to={item.path}>
                   <Button
@@ -118,7 +118,7 @@ export const Navbar = () => {
           <div className="md:hidden py-4 space-y-2 animate-fade-in">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = location.pathname === item.path || (item.path === '/cyber-social' && location.pathname.startsWith('/cyber-social'));
+              const isActive = location.pathname === item.path || (item.path === '/social' && location.pathname.startsWith('/social'));
               return (
                 <Link
                   key={item.path}

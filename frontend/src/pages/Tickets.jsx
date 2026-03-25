@@ -14,63 +14,88 @@ export const Tickets = () => {
   const [cart, setCart] = useState([]);
 
   const upcomingTickets = [
-    {
-      id: 1,
-      eventName: 'Diwali Nights: The Grand Celebration',
-      artist: 'DJ OM',
-      venue: 'Royal Banquet Hall',
-      date: 'Nov 15, 2024',
-      time: '9:00 PM',
-      ticketType: 'VIP Table',
-      quantity: 4,
-      price: 150,
-      qrCode: 'DIWALI-VIP-001',
-      status: 'confirmed',
-      image: 'https://images.unsplash.com/photo-1744313930610-1649242d1fcd?crop=entropy&cs=srgb&fm=jpg&q=85'
-    },
-    {
-      id: 2,
-      eventName: 'Bollywood Bass Night',
-      artist: 'DJ Priya & Friends',
-      venue: 'Cube Nightclub',
-      date: 'Nov 22, 2024',
-      time: '10:00 PM',
-      ticketType: 'General Admission',
-      quantity: 2,
-      price: 45,
-      qrCode: 'BASS-GA-023',
-      status: 'confirmed',
-      image: 'https://images.unsplash.com/photo-1744314080490-ed41f6319475?crop=entropy&cs=srgb&fm=jpg&q=85'
-    }
+    // Empty - user hasn't purchased any tickets yet
   ];
 
   const availableEvents = [
     {
-      id: 3,
-      eventName: 'New Year Eve Bash 2025',
-      artist: 'DJ OM & Special Guests',
-      venue: 'Harbour Event Center',
-      date: 'Dec 31, 2024',
-      time: '8:00 PM',
-      image: 'https://images.unsplash.com/photo-1763630054569-0e012e52616d?crop=entropy&cs=srgb&fm=jpg&q=85',
+      id: 1,
+      eventName: 'Summer Kickoff Party',
+      artist: 'TBA',
+      venue: 'Sony Hall, New York',
+      date: 'Jun 14, 2025',
+      time: '9:00 PM',
+      image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800',
       ticketTiers: [
         {
           name: 'General Admission',
-          price: 150,
-          available: 45,
-          perks: ['Entry to main floor', 'Welcome drink', 'Party favors']
+          price: 65,
+          available: 200,
+          perks: ['Entry to main floor', 'Welcome drink', 'Access until 3AM']
         },
         {
           name: 'VIP Experience',
-          price: 250,
-          available: 12,
-          perks: ['VIP seating area', 'Premium open bar', 'Complimentary champagne toast', 'VIP lounge access']
+          price: 150,
+          available: 50,
+          perks: ['VIP seating area', 'Premium open bar (2hrs)', 'VIP lounge access', 'Priority entry']
         },
         {
           name: 'Platinum Table',
           price: 350,
-          available: 3,
-          perks: ['Reserved table for 6', 'Bottle service', 'Dedicated server', 'Backstage meet & greet', 'Priority entry']
+          available: 10,
+          perks: ['Reserved table for 6', 'Bottle service', 'Dedicated server', 'Priority entry', 'Complimentary shots']
+        }
+      ]
+    },
+    {
+      id: 2,
+      eventName: 'Bollywood Nights NYC',
+      artist: 'TBA',
+      venue: 'Brooklyn Bowl, Brooklyn',
+      date: 'Jul 19, 2025',
+      time: '10:00 PM',
+      image: 'https://images.unsplash.com/photo-1744313930610-1649242d1fcd?w=800',
+      ticketTiers: [
+        {
+          name: 'General Admission',
+          price: 55,
+          available: 300,
+          perks: ['Entry to main floor', 'Access to dance floor', 'Party until 4AM']
+        },
+        {
+          name: 'VIP Experience',
+          price: 125,
+          available: 75,
+          perks: ['VIP area access', 'Complimentary drinks', 'Best dressed contest entry', 'Priority entry']
+        }
+      ]
+    },
+    {
+      id: 3,
+      eventName: 'Diwali Spectacular 2025',
+      artist: 'TBA',
+      venue: 'Sony Hall, New York',
+      date: 'Oct 25, 2025',
+      time: '9:00 PM',
+      image: 'https://images.unsplash.com/photo-1454321717968-d243ade71663?w=800',
+      ticketTiers: [
+        {
+          name: 'General Admission',
+          price: 85,
+          available: 250,
+          perks: ['Entry to main floor', 'Complimentary sweets', 'Sparkler entry']
+        },
+        {
+          name: 'VIP Experience',
+          price: 175,
+          available: 60,
+          perks: ['VIP seating area', 'Premium open bar', 'Diwali gift bag', 'Priority entry']
+        },
+        {
+          name: 'Platinum Table',
+          price: 450,
+          available: 8,
+          perks: ['Reserved table for 6', 'Premium bottle service', 'Dedicated server', 'Backstage access', 'VIP Diwali package']
         }
       ]
     }

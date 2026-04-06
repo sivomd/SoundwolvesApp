@@ -415,7 +415,7 @@ async def health():
 
 # =================== SEED DATA ===================
 
-FLYER_URL = "https://customer-assets.emergentagent.com/job_5c73e449-56d1-470a-8d5f-07596fee4dab/artifacts/8csz0f26_Flyer%202.png"
+FLYER_URL = "https://customer-assets.emergentagent.com/job_5c73e449-56d1-470a-8d5f-07596fee4dab/artifacts/y6gp9am7_Flyer%203.png"
 
 
 async def seed_admin():

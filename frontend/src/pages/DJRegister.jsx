@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from 'sonner';
+import { api } from '@/lib/api';
 
 const genres = [
   'Bollywood', 'Punjabi', 'EDM', 'Hip Hop', 'House', 'Techno', 
@@ -105,61 +106,35 @@ export const DJRegister = () => {
 
   const handleSubmit = async () => {
     setIsSubmitting(true);
-    
-    // Generate a unique ID
-    const djId = `dj_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-    
-    const djProfile = {
-      id: djId,
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      tagline: formData.tagline || `${formData.selectedGenres.slice(0, 2).join(' • ')} DJ`,
-      specialty: formData.selectedGenres.slice(0, 3).join(' • '),
-      genres: formData.selectedGenres,
-      cities: formData.selectedCities,
-      bio: formData.bio || `Professional DJ specializing in ${formData.selectedGenres.slice(0, 2).join(' and ')} music.`,
-      experience: formData.experience,
-      image: formData.image || 'https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=400',
-      coverImage: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1200',
-      socialMedia: {
+
+    try {
+      await api.post('/api/djs', {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        tagline: formData.tagline,
+        bio: formData.bio,
+        experience: formData.experience,
+        genres: formData.selectedGenres,
+        cities: formData.selectedCities,
         instagram: formData.instagram,
-        instagramUrl: formData.instagram ? `https://instagram.com/${formData.instagram.replace('@', '')}` : '',
         website: formData.website,
-        soundcloud: formData.soundcloud
-      },
-      priceRange: formData.priceMin && formData.priceMax 
-        ? `$${formData.priceMin} - $${formData.priceMax}` 
-        : 'Contact for pricing',
-      rating: 5.0,
-      totalBookings: 0,
-      totalReviews: 0,
-      followers: '0',
-      followersCount: 0,
-      upcomingShows: 0,
-      verified: false,
-      registeredAt: new Date().toISOString(),
-      musicSamples: [],
-      reviews: [],
-      availability: {}
-    };
+        soundcloud: formData.soundcloud,
+        priceMin: formData.priceMin,
+        priceMax: formData.priceMax,
+        image: formData.image
+      });
 
-    // Save to localStorage
-    const existingDJs = JSON.parse(localStorage.getItem('soundwolves_registered_djs') || '[]');
-    existingDJs.push(djProfile);
-    localStorage.setItem('soundwolves_registered_djs', JSON.stringify(existingDJs));
+      toast.success('Welcome to SOUNDWOLVES!', {
+        description: 'Your DJ profile is now live!'
+      });
 
-    // Simulate API delay
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    setIsSubmitting(false);
-    
-    toast.success('Welcome to SOUNDWOLVES!', {
-      description: 'Your DJ profile is now live!'
-    });
-
-    // Navigate to DJs page to see the new profile
-    navigate('/djs');
+      navigate('/djs');
+    } catch (err) {
+      toast.error(err.message || 'Registration failed. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

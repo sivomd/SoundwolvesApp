@@ -3,18 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Zap, Calendar, Users, User, Ticket, Crown, Network } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/contexts/AuthContext';
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const [currentUser, setCurrentUser] = useState(null);
-
-  React.useEffect(() => {
-    const user = JSON.parse(localStorage.getItem('soundwolves_current_user') || '{}');
-    if (user.id) {
-      setCurrentUser(user);
-    }
-  }, [location]);
+  const { user, logout } = useAuth();
 
   const navItems = [
     { path: '/', label: 'Discover', icon: Zap },
@@ -25,14 +19,19 @@ export const Navbar = () => {
     { path: '/membership', label: 'Wolves Pass', icon: Crown }
   ];
 
+  const handleLogout = async () => {
+    await logout();
+    setIsOpen(false);
+    window.location.href = '/';
+  };
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-card border-b border-border/50">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-card border-b border-border/50" data-testid="navbar">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 group">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_dj-wolves-app/artifacts/tjj77kbh_SoundWolves.png" 
+          <Link to="/" className="flex items-center space-x-2 group" data-testid="navbar-logo">
+            <img
+              src="https://customer-assets.emergentagent.com/job_dj-wolves-app/artifacts/tjj77kbh_SoundWolves.png"
               alt="SoundWolves Logo"
               className="h-8 object-contain"
             />
@@ -42,7 +41,6 @@ export const Navbar = () => {
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-1">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -66,24 +64,20 @@ export const Navbar = () => {
             })}
           </div>
 
-          {/* User Actions */}
           <div className="hidden md:flex items-center space-x-3">
-            {currentUser ? (
+            {user ? (
               <>
-                <Link to={currentUser.type === 'dj' ? '/dj-dashboard' : '/profile'}>
-                  <Button variant="ghost" size="sm" className="flex items-center gap-2">
+                <Link to="/profile">
+                  <Button variant="ghost" size="sm" className="flex items-center gap-2" data-testid="navbar-user-btn">
                     <User className="w-4 h-4" />
-                    {currentUser.djName || currentUser.name}
+                    {user.name || user.email}
                   </Button>
                 </Link>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   size="sm"
-                  onClick={() => {
-                    localStorage.removeItem('soundwolves_current_user');
-                    setCurrentUser(null);
-                    window.location.href = '/';
-                  }}
+                  onClick={handleLogout}
+                  data-testid="navbar-logout-btn"
                 >
                   Logout
                 </Button>
@@ -91,7 +85,7 @@ export const Navbar = () => {
             ) : (
               <>
                 <Link to="/login">
-                  <Button variant="ghost" size="sm">
+                  <Button variant="ghost" size="sm" data-testid="navbar-login-btn">
                     Login
                   </Button>
                 </Link>
@@ -104,21 +98,20 @@ export const Navbar = () => {
             )}
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
+            data-testid="navbar-mobile-menu-btn"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
-        {/* Mobile Navigation */}
         {isOpen && (
           <div className="md:hidden py-4 space-y-2 animate-fade-in">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = location.pathname === item.path || (item.path === '/social' && location.pathname.startsWith('/social'));
+              const isActive = location.pathname === item.path;
               return (
                 <Link
                   key={item.path}
@@ -128,7 +121,7 @@ export const Navbar = () => {
                     'flex items-center gap-3 px-4 py-3 rounded-lg transition-all',
                     isActive
                       ? 'bg-primary text-primary-foreground shadow-glow'
-                      : item.highlight 
+                      : item.highlight
                         ? 'text-cyan-400 hover:bg-cyan-400/10'
                         : 'text-foreground hover:bg-muted'
                   )}
@@ -139,27 +132,15 @@ export const Navbar = () => {
               );
             })}
             <div className="pt-4 space-y-2">
-              {currentUser ? (
+              {user ? (
                 <>
-                  <Link 
-                    to={currentUser.type === 'dj' ? '/dj-dashboard' : '/profile'}
-                    onClick={() => setIsOpen(false)}
-                  >
+                  <Link to="/profile" onClick={() => setIsOpen(false)}>
                     <Button variant="outline" className="w-full justify-start">
                       <User className="w-5 h-5 mr-2" />
-                      {currentUser.djName || currentUser.name}
+                      {user.name || user.email}
                     </Button>
                   </Link>
-                  <Button 
-                    variant="destructive" 
-                    className="w-full"
-                    onClick={() => {
-                      localStorage.removeItem('soundwolves_current_user');
-                      setCurrentUser(null);
-                      setIsOpen(false);
-                      window.location.href = '/';
-                    }}
-                  >
+                  <Button variant="destructive" className="w-full" onClick={handleLogout}>
                     Logout
                   </Button>
                 </>

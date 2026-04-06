@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
-import { getRegisteredDJs } from '@/data/mockData';
+import { api } from '@/lib/api';
 
 export const DJs = () => {
   const navigate = useNavigate();
@@ -17,13 +17,12 @@ export const DJs = () => {
   const [activeTab, setActiveTab] = useState('all');
 
   useEffect(() => {
-    // Load followed DJs from localStorage
     const storedFollowed = JSON.parse(localStorage.getItem('soundwolves_followed_djs') || '[]');
     setFollowedDJs(storedFollowed);
-    
-    // Load registered DJs from localStorage
-    const registeredDJs = getRegisteredDJs();
-    setAllDJs(registeredDJs);
+
+    api.get('/api/djs')
+      .then(data => setAllDJs(data))
+      .catch(() => setAllDJs([]));
   }, []);
 
   const toggleFollow = (djId, djName) => {
@@ -125,7 +124,7 @@ export const DJs = () => {
         ) : (
           <div className="space-y-6">
             {filteredDJs.map((dj) => (
-              <Card key={dj.id} className="group overflow-hidden border-border/50 hover-lift">
+              <Card key={dj.dj_id} className="group overflow-hidden border-border/50 hover-lift">
                 {/* Cover Image */}
                 <div className="relative h-32 sm:h-40 overflow-hidden">
                   <img
@@ -169,10 +168,10 @@ export const DJs = () => {
                               variant="ghost"
                               size="icon"
                               className="hover:text-destructive"
-                              onClick={() => toggleFollow(dj.id, dj.name)}
+                              onClick={() => toggleFollow(dj.dj_id, dj.name)}
                             >
                               <Heart
-                                className={`w-5 h-5 ${followedDJs.includes(dj.id) ? 'fill-destructive text-destructive' : ''}`}
+                                className={`w-5 h-5 ${followedDJs.includes(dj.dj_id) ? 'fill-destructive text-destructive' : ''}`}
                               />
                             </Button>
                             <Button 
@@ -241,7 +240,7 @@ export const DJs = () => {
                           <Button 
                             variant="outline" 
                             className="flex-1 sm:flex-none"
-                            onClick={() => navigate(`/dj/${dj.id}`)}
+                            onClick={() => navigate(`/dj/${dj.dj_id}`)}
                           >
                             View Profile
                           </Button>
@@ -249,7 +248,7 @@ export const DJs = () => {
                             variant="premium" 
                             className="flex-1 sm:flex-none"
                             onClick={() => {
-                              navigate(`/dj/${dj.id}`);
+                              navigate(`/dj/${dj.dj_id}`);
                               toast.success('Redirecting to booking page...');
                             }}
                           >

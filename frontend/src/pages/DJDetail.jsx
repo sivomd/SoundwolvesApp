@@ -8,8 +8,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
-import { getDJById, getEventsByDJ } from '@/data/mockData';
 import { SocialShare } from '@/components/SocialShare';
+import { api } from '@/lib/api';
 import { DJRatingReviews } from '@/components/DJRatingReviews';
 import { DJAvailabilityCalendar } from '@/components/DJAvailabilityCalendar';
 import { MusicSamples } from '@/components/MusicSamples';
@@ -22,40 +22,27 @@ export const DJDetail = () => {
   const [djEvents, setDjEvents] = useState([]);
 
   useEffect(() => {
-    // Try to find in centralized data first
-    let foundDJ = getDJById(id);
-    
-    // If not found, check localStorage for user-created DJs
-    if (!foundDJ) {
-      const storedDJs = JSON.parse(localStorage.getItem('soundwolves_djs') || '[]');
-      foundDJ = storedDJs.find(d => d.id === parseInt(id));
-    }
-
-    if (foundDJ) {
-      setDj(foundDJ);
-      // Get DJ's events
-      const events = getEventsByDJ(id);
-      setDjEvents(events);
-      
-      // Check if following
-      const followedDJs = JSON.parse(localStorage.getItem('soundwolves_followed_djs') || '[]');
-      setIsFollowing(followedDJs.includes(parseInt(id)));
-    } else {
-      toast.error('DJ profile not found');
-      navigate('/djs');
-    }
+    api.get(`/api/djs/${id}`)
+      .then(data => {
+        setDj(data);
+        const followedDJs = JSON.parse(localStorage.getItem('soundwolves_followed_djs') || '[]');
+        setIsFollowing(followedDJs.includes(id));
+      })
+      .catch(() => {
+        toast.error('DJ profile not found');
+        navigate('/djs');
+      });
   }, [id, navigate]);
 
   const toggleFollow = () => {
     const followedDJs = JSON.parse(localStorage.getItem('soundwolves_followed_djs') || '[]');
-    const djId = parseInt(id);
-    
+
     let newFollowed;
     if (isFollowing) {
-      newFollowed = followedDJs.filter(fid => fid !== djId);
+      newFollowed = followedDJs.filter(fid => fid !== id);
       toast.info(`Unfollowed ${dj.name}`);
     } else {
-      newFollowed = [...followedDJs, djId];
+      newFollowed = [...followedDJs, id];
       toast.success(`Following ${dj.name}!`);
     }
     

@@ -1,105 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Ticket, Calendar, MapPin, Users, Clock, CheckCircle2, Crown, Star, Gift } from 'lucide-react';
+import { Ticket, Calendar, MapPin, Clock, CheckCircle2, Crown, Star, Gift, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { api } from '@/lib/api';
 
 export const Tickets = () => {
   const navigate = useNavigate();
   const [selectedTickets, setSelectedTickets] = useState({});
-  const [cart, setCart] = useState([]);
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const upcomingTickets = [
-    // Empty - user hasn't purchased any tickets yet
-  ];
+  useEffect(() => {
+    api.get('/api/events')
+      .then(data => setEvents(data))
+      .catch(() => setEvents([]))
+      .finally(() => setLoading(false));
+  }, []);
 
-  const availableEvents = [
-    {
-      id: 1,
-      eventName: 'Summer Kickoff Party',
-      artist: 'TBA',
-      venue: 'Sony Hall, New York',
-      date: 'Jun 14, 2026',
-      time: '9:00 PM',
-      image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800',
-      ticketTiers: [
-        {
-          name: 'General Admission',
-          price: 65,
-          available: 200,
-          perks: ['Entry to main floor', 'Welcome drink', 'Access until 3AM']
-        },
-        {
-          name: 'VIP Experience',
-          price: 150,
-          available: 50,
-          perks: ['VIP seating area', 'Premium open bar (2hrs)', 'VIP lounge access', 'Priority entry']
-        },
-        {
-          name: 'Platinum Table',
-          price: 350,
-          available: 10,
-          perks: ['Reserved table for 6', 'Bottle service', 'Dedicated server', 'Priority entry', 'Complimentary shots']
-        }
-      ]
-    },
-    {
-      id: 2,
-      eventName: 'Bollywood Nights NYC',
-      artist: 'TBA',
-      venue: 'Brooklyn Bowl, Brooklyn',
-      date: 'Jul 19, 2026',
-      time: '10:00 PM',
-      image: 'https://images.unsplash.com/photo-1744313930610-1649242d1fcd?w=800',
-      ticketTiers: [
-        {
-          name: 'General Admission',
-          price: 55,
-          available: 300,
-          perks: ['Entry to main floor', 'Access to dance floor', 'Party until 4AM']
-        },
-        {
-          name: 'VIP Experience',
-          price: 125,
-          available: 75,
-          perks: ['VIP area access', 'Complimentary drinks', 'Best dressed contest entry', 'Priority entry']
-        }
-      ]
-    },
-    {
-      id: 3,
-      eventName: 'Diwali Spectacular 2026',
-      artist: 'TBA',
-      venue: 'Sony Hall, New York',
-      date: 'Oct 25, 2026',
-      time: '9:00 PM',
-      image: 'https://images.unsplash.com/photo-1454321717968-d243ade71663?w=800',
-      ticketTiers: [
-        {
-          name: 'General Admission',
-          price: 85,
-          available: 250,
-          perks: ['Entry to main floor', 'Complimentary sweets', 'Sparkler entry']
-        },
-        {
-          name: 'VIP Experience',
-          price: 175,
-          available: 60,
-          perks: ['VIP seating area', 'Premium open bar', 'Diwali gift bag', 'Priority entry']
-        },
-        {
-          name: 'Platinum Table',
-          price: 450,
-          available: 8,
-          perks: ['Reserved table for 6', 'Premium bottle service', 'Dedicated server', 'Backstage access', 'VIP Diwali package']
-        }
-      ]
-    }
-  ];
+  const confirmedEvents = events.filter(e => e.status === 'confirmed');
+  const comingSoonEvents = events.filter(e => e.status === 'coming_soon');
 
   const handleQuantityChange = (eventId, tierId, value) => {
     const newQuantity = Math.max(0, (selectedTickets[`${eventId}-${tierId}`] || 0) + value);
@@ -114,34 +38,20 @@ export const Tickets = () => {
       toast.error('Please select at least one ticket');
       return;
     }
-    
-    const cartItem = {
-      eventId: event.id,
-      eventName: event.eventName,
-      tierName: tier.name,
-      quantity: quantity,
-      price: tier.price,
-      total: tier.price * quantity
-    };
-    
-    setCart(prev => [...prev, cartItem]);
     toast.success(`Added ${quantity} x ${tier.name} to cart!`);
   };
 
-  const handleViewQR = (ticket) => {
-    toast.success('QR Code viewer would open here');
-    // In real app, would show QR code modal
-  };
-
-  const handleTransfer = (ticket) => {
-    toast.success('Transfer ticket feature coming soon!');
-    // In real app, would show transfer modal
-  };
+  if (loading) {
+    return (
+      <div className="min-h-screen pt-20 pb-24 flex items-center justify-center">
+        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen pt-20 pb-24 md:pb-8">
+    <div className="min-h-screen pt-20 pb-24 md:pb-8" data-testid="tickets-page">
       <div className="container mx-auto px-4 max-w-4xl">
-        {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl sm:text-5xl font-display font-bold mb-3">
             My <span className="text-gradient-gold">Tickets</span>
@@ -151,128 +61,51 @@ export const Tickets = () => {
           </p>
         </div>
 
-        <Tabs defaultValue="upcoming" className="space-y-8">
+        <Tabs defaultValue="browse" className="space-y-8">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="upcoming" className="flex items-center gap-2">
               <Ticket className="w-4 h-4" />
-              Upcoming
+              My Tickets
             </TabsTrigger>
-            <TabsTrigger value="browse" className="flex items-center gap-2">
+            <TabsTrigger value="browse" className="flex items-center gap-2" data-testid="browse-events-tab">
               <Calendar className="w-4 h-4" />
               Browse Events
             </TabsTrigger>
           </TabsList>
 
-          {/* Upcoming Tickets */}
           <TabsContent value="upcoming" className="space-y-6">
-            {upcomingTickets.length > 0 ? (
-              upcomingTickets.map((ticket) => (
-                <Card key={ticket.id} className="overflow-hidden border-border/50">
-                  <div className="flex flex-col sm:flex-row">
-                    {/* Event Image */}
-                    <div className="relative w-full sm:w-48 h-48 sm:h-auto flex-shrink-0">
-                      <img
-                        src={ticket.image}
-                        alt={ticket.eventName}
-                        className="w-full h-full object-cover"
-                      />
-                      <div className="absolute top-3 right-3">
-                        <Badge className="bg-success/90 text-white backdrop-blur-sm">
-                          <CheckCircle2 className="w-3 h-3 mr-1" />
-                          Confirmed
-                        </Badge>
-                      </div>
-                    </div>
-
-                    {/* Ticket Details */}
-                    <div className="flex-1 p-6 space-y-4">
-                      <div>
-                        <h3 className="text-xl font-display font-bold mb-1">
-                          {ticket.eventName}
-                        </h3>
-                        <p className="text-muted-foreground">{ticket.artist}</p>
-                      </div>
-
-                      <div className="space-y-2 text-sm">
-                        <div className="flex items-center gap-2">
-                          <MapPin className="w-4 h-4 text-muted-foreground" />
-                          <span>{ticket.venue}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Calendar className="w-4 h-4 text-muted-foreground" />
-                          <span>{ticket.date}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Clock className="w-4 h-4 text-muted-foreground" />
-                          <span>{ticket.time}</span>
-                        </div>
-                      </div>
-
-                      <Separator />
-
-                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div>
-                          <Badge variant="secondary" className="mb-2">
-                            <Crown className="w-3 h-3 mr-1" />
-                            {ticket.ticketType}
-                          </Badge>
-                          <p className="text-sm text-muted-foreground">
-                            {ticket.quantity} {ticket.quantity === 1 ? 'ticket' : 'tickets'} • ${ticket.price} each
-                          </p>
-                          <p className="text-xs text-muted-foreground mt-1">
-                            QR Code: {ticket.qrCode}
-                          </p>
-                        </div>
-                        <div className="flex gap-2 w-full sm:w-auto">
-                          <Button 
-                            variant="outline" 
-                            className="flex-1 sm:flex-none"
-                            onClick={() => handleViewQR(ticket)}
-                          >
-                            View QR
-                          </Button>
-                          <Button 
-                            variant="premium" 
-                            className="flex-1 sm:flex-none"
-                            onClick={() => handleTransfer(ticket)}
-                          >
-                            Transfer
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              ))
-            ) : (
-              <Card className="p-12 text-center">
-                <Ticket className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-xl font-display font-bold mb-2">No Upcoming Tickets</h3>
-                <p className="text-muted-foreground mb-6">
-                  Browse events and book your next experience
-                </p>
-                <Button variant="premium" onClick={() => navigate('/events')}>Explore Events</Button>
-              </Card>
-            )}
+            <Card className="p-12 text-center">
+              <Ticket className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+              <h3 className="text-xl font-display font-bold mb-2">No Upcoming Tickets</h3>
+              <p className="text-muted-foreground mb-6">
+                Browse events and book your next experience
+              </p>
+              <Button variant="premium" onClick={() => navigate('/events')} data-testid="explore-events-btn">
+                Explore Events
+              </Button>
+            </Card>
           </TabsContent>
 
-          {/* Browse Events */}
           <TabsContent value="browse" className="space-y-6">
-            {availableEvents.map((event) => (
-              <Card key={event.id} className="overflow-hidden border-border/50">
-                {/* Event Header */}
+            {/* Confirmed Events with Ticket Tiers */}
+            {confirmedEvents.map((event) => (
+              <Card key={event.event_id} className="overflow-hidden border-primary/30" data-testid={`ticket-event-${event.event_id}`}>
                 <div className="relative h-48 overflow-hidden">
                   <img
-                    src={event.image}
-                    alt={event.eventName}
-                    className="w-full h-full object-cover"
+                    src={event.flyerImage || event.image}
+                    alt={event.title}
+                    className="w-full h-full object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+                  <div className="absolute top-3 left-3">
+                    <Badge className="bg-green-500/90 text-white backdrop-blur-sm">
+                      <Star className="w-3 h-3 mr-1" />
+                      CONFIRMED
+                    </Badge>
+                  </div>
                   <div className="absolute bottom-4 left-6 right-6">
-                    <h3 className="text-2xl font-display font-bold mb-1">
-                      {event.eventName}
-                    </h3>
-                    <p className="text-sm text-muted-foreground">{event.artist}</p>
+                    <h3 className="text-2xl font-display font-bold mb-1">{event.title}</h3>
+                    <p className="text-sm text-primary font-medium">{event.artist}</p>
                   </div>
                 </div>
 
@@ -284,22 +117,20 @@ export const Tickets = () => {
                     </div>
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4 text-muted-foreground" />
-                      <span>{event.time}</span>
+                      <span>{event.time} - {event.endTime}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-muted-foreground" />
-                      <span>{event.venue}</span>
+                      <span>{event.venue}, {event.city}</span>
                     </div>
                   </div>
 
                   <Separator />
 
-                  {/* Ticket Tiers */}
                   <div className="space-y-4">
-                    {event.ticketTiers.map((tier, index) => {
-                      const ticketKey = `${event.id}-${index}`;
+                    {(event.ticketTiers || []).map((tier, index) => {
+                      const ticketKey = `${event.event_id}-${index}`;
                       const quantity = selectedTickets[ticketKey] || 0;
-
                       return (
                         <Card key={index} className="border-border/50">
                           <CardHeader className="pb-3">
@@ -307,7 +138,7 @@ export const Tickets = () => {
                               <div>
                                 <CardTitle className="text-lg flex items-center gap-2">
                                   {tier.name}
-                                  {index === 2 && <Crown className="w-4 h-4 text-primary" />}
+                                  {index === 1 && <Crown className="w-4 h-4 text-primary" />}
                                 </CardTitle>
                                 <p className="text-sm text-muted-foreground mt-1">
                                   {tier.available} tickets available
@@ -321,40 +152,34 @@ export const Tickets = () => {
                           </CardHeader>
                           <CardContent className="space-y-3">
                             <ul className="space-y-2 text-sm">
-                              {tier.perks.map((perk, i) => (
+                              {(tier.perks || []).map((perk, i) => (
                                 <li key={i} className="flex items-start gap-2">
-                                  <CheckCircle2 className="w-4 h-4 text-success flex-shrink-0 mt-0.5" />
+                                  <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
                                   <span>{perk}</span>
                                 </li>
                               ))}
                             </ul>
-
                             <div className="flex items-center justify-between pt-3">
                               <div className="flex items-center gap-3">
                                 <Button
-                                  variant="outline"
-                                  size="icon"
-                                  className="h-8 w-8"
-                                  onClick={() => handleQuantityChange(event.id, index, -1)}
+                                  variant="outline" size="icon" className="h-8 w-8"
+                                  onClick={() => handleQuantityChange(event.event_id, index, -1)}
                                   disabled={quantity === 0}
-                                >
-                                  -
-                                </Button>
+                                  data-testid={`ticket-minus-${index}`}
+                                >-</Button>
                                 <span className="w-8 text-center font-semibold">{quantity}</span>
                                 <Button
-                                  variant="outline"
-                                  size="icon"
-                                  className="h-8 w-8"
-                                  onClick={() => handleQuantityChange(event.id, index, 1)}
+                                  variant="outline" size="icon" className="h-8 w-8"
+                                  onClick={() => handleQuantityChange(event.event_id, index, 1)}
                                   disabled={quantity >= tier.available}
-                                >
-                                  +
-                                </Button>
+                                  data-testid={`ticket-plus-${index}`}
+                                >+</Button>
                               </div>
                               <Button
-                                variant={index === 2 ? 'premium' : 'default'}
+                                variant={index === 1 ? 'premium' : 'default'}
                                 disabled={quantity === 0}
                                 onClick={() => handleAddToCart(event, tier, quantity)}
+                                data-testid={`add-to-cart-${index}`}
                               >
                                 Add to Cart ${(tier.price * quantity).toFixed(2)}
                               </Button>
@@ -367,6 +192,32 @@ export const Tickets = () => {
                 </CardContent>
               </Card>
             ))}
+
+            {/* Coming Soon Events */}
+            {comingSoonEvents.length > 0 && (
+              <div className="space-y-4">
+                <h3 className="text-xl font-display font-bold flex items-center gap-2">
+                  <Lock className="w-5 h-5 text-amber-500" />
+                  Coming Soon
+                </h3>
+                {comingSoonEvents.map((event) => (
+                  <Card key={event.event_id} className="overflow-hidden border-border/50 opacity-70">
+                    <CardContent className="p-6">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="flex items-center gap-2 mb-1">
+                            <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">Coming Soon</Badge>
+                          </div>
+                          <h4 className="text-lg font-display font-bold">{event.title}</h4>
+                          <p className="text-sm text-muted-foreground">{event.venue} - {event.date}</p>
+                        </div>
+                        <p className="text-sm text-muted-foreground">Tickets TBA</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
           </TabsContent>
         </Tabs>
 
@@ -382,13 +233,14 @@ export const Tickets = () => {
                 <p className="text-sm text-muted-foreground mb-3">
                   Get $20 credit for every friend who makes their first purchase
                 </p>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   size="sm"
                   onClick={() => {
                     navigator.clipboard.writeText(`${window.location.origin}?ref=user123`);
                     toast.success('Referral link copied to clipboard!');
                   }}
+                  data-testid="share-referral-btn"
                 >
                   Share Referral Link
                 </Button>

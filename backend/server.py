@@ -469,10 +469,10 @@ async def seed_events():
             "doorTime": "9:00 PM",
             "image": FLYER_URL,
             "flyerImage": FLYER_URL,
-            "price": "$30",
-            "priceNum": 30,
-            "vipPrice": "$75",
-            "vipPriceNum": 75,
+            "price": "$20",
+            "priceNum": 20,
+            "vipPrice": "$40",
+            "vipPriceNum": 40,
             "tags": ["Techno", "Live DJs", "Nightclub"],
             "attendees": 0,
             "capacity": 300,
@@ -490,8 +490,12 @@ async def seed_events():
             ],
             "sponsors": ["Bollywood Bash", "SoundWolves", "MSE Production House", "JSF Productions", "Green Leaf", "Gooey Gestures", "Batuka"],
             "ticketTiers": [
-                {"name": "General Admission", "price": 30, "available": 200, "perks": ["Entry to main floor", "Access until 2AM"]},
-                {"name": "VIP Experience", "price": 75, "available": 50, "perks": ["VIP area access", "Priority entry", "Complimentary drink"]}
+                {"name": "General Admission", "price": 20, "available": 200, "perks": ["Entry to main floor", "Access until 2AM"]},
+                {"name": "VIP Experience", "price": 40, "available": 50, "perks": ["VIP area access", "Priority entry", "Complimentary drink"]}
+            ],
+            "ticketLinks": [
+                {"platform": "Eventbrite", "url": "https://www.eventbrite.com/e/techno-takeover-tickets-1984981243333", "icon": "eventbrite"},
+                {"platform": "POSH", "url": "https://posh.vip/e/techno-takeover-2", "icon": "posh"}
             ],
             "ticketLink": "",
             "ageRestriction": "21+",

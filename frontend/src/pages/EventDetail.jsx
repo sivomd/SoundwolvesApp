@@ -250,12 +250,35 @@ export const EventDetail = () => {
                   </div>
                 </div>
 
-                <Link to="/tickets">
-                  <Button variant="premium" size="lg" className="w-full" data-testid="buy-tickets-btn">
-                    <Ticket className="w-5 h-5 mr-2" />
-                    Buy Tickets
-                  </Button>
-                </Link>
+                {/* External Ticket Links */}
+                {event.ticketLinks && event.ticketLinks.length > 0 ? (
+                  <div className="space-y-3">
+                    <p className="text-sm text-muted-foreground font-medium">Purchase on:</p>
+                    {event.ticketLinks.map((link) => (
+                      <a
+                        key={link.platform}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block"
+                        data-testid={`ticket-link-${link.platform.toLowerCase()}`}
+                      >
+                        <Button variant={link.platform === 'Eventbrite' ? 'premium' : 'outline'} size="lg" className="w-full">
+                          <Ticket className="w-5 h-5 mr-2" />
+                          Buy on {link.platform}
+                          <ExternalLink className="w-4 h-4 ml-2" />
+                        </Button>
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <Link to="/tickets">
+                    <Button variant="premium" size="lg" className="w-full" data-testid="buy-tickets-btn">
+                      <Ticket className="w-5 h-5 mr-2" />
+                      Buy Tickets
+                    </Button>
+                  </Link>
+                )}
 
                 <Separator />
 

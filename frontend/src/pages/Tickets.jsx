@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Ticket, Calendar, MapPin, Clock, CheckCircle2, Crown, Star, Gift, Lock } from 'lucide-react';
+import { Ticket, Calendar, MapPin, Clock, CheckCircle2, Crown, Star, Gift, Lock, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -159,35 +159,33 @@ export const Tickets = () => {
                                 </li>
                               ))}
                             </ul>
-                            <div className="flex items-center justify-between pt-3">
-                              <div className="flex items-center gap-3">
-                                <Button
-                                  variant="outline" size="icon" className="h-8 w-8"
-                                  onClick={() => handleQuantityChange(event.event_id, index, -1)}
-                                  disabled={quantity === 0}
-                                  data-testid={`ticket-minus-${index}`}
-                                >-</Button>
-                                <span className="w-8 text-center font-semibold">{quantity}</span>
-                                <Button
-                                  variant="outline" size="icon" className="h-8 w-8"
-                                  onClick={() => handleQuantityChange(event.event_id, index, 1)}
-                                  disabled={quantity >= tier.available}
-                                  data-testid={`ticket-plus-${index}`}
-                                >+</Button>
-                              </div>
-                              <Button
-                                variant={index === 1 ? 'premium' : 'default'}
-                                disabled={quantity === 0}
-                                onClick={() => handleAddToCart(event, tier, quantity)}
-                                data-testid={`add-to-cart-${index}`}
-                              >
-                                Add to Cart ${(tier.price * quantity).toFixed(2)}
-                              </Button>
-                            </div>
                           </CardContent>
                         </Card>
                       );
                     })}
+
+                    {/* External Purchase Links */}
+                    {event.ticketLinks && event.ticketLinks.length > 0 && (
+                      <div className="space-y-3 pt-2">
+                        <p className="text-sm font-medium text-muted-foreground">Purchase tickets on:</p>
+                        {event.ticketLinks.map((link) => (
+                          <a
+                            key={link.platform}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block"
+                            data-testid={`ticket-purchase-${link.platform.toLowerCase()}`}
+                          >
+                            <Button variant={link.platform === 'Eventbrite' ? 'premium' : 'outline'} size="lg" className="w-full">
+                              <Ticket className="w-5 h-5 mr-2" />
+                              Buy on {link.platform}
+                              <ExternalLink className="w-4 h-4 ml-2" />
+                            </Button>
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </CardContent>
               </Card>
